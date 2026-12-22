@@ -1,0 +1,11 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "星幕影院 · 鸿蒙版",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "starbase-core": "file:../core"
+  }
+}

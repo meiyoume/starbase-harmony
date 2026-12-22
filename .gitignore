@@ -1,0 +1,18 @@
+node_modules/
+oh_modules/
+*.log
+_e.log
+_p.log
+_t.log
+ hvigor/
+/.hvigor/
+/build/
+/entry/build/
+/.idea/
+*.hap
+*.hsp
+*.app
+local.properties
+oh-package-lock.json5
+.DS_Store
+Thumbs.db

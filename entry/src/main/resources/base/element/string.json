@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "星幕影院主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "星幕影院 · 鸿蒙版"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "星幕影院"
+    },
+    {
+      "name": "perm_persistent_data",
+      "value": "用于加密保存网盘登录凭据"
+    }
+  ]
+}

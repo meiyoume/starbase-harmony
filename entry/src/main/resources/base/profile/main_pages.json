@@ -1,0 +1,16 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/SearchPage",
+    "pages/PlayerPage",
+    "pages/HistoryPage",
+    "pages/QuarkLoginPage",
+    "pages/FavoritesPage",
+    "pages/SyncManagePage",
+    "pages/QuarkSecurityPage",
+    "pages/CachePage",
+    "pages/SearchSourcesPage",
+    "pages/PlaybackPrefsPage",
+    "pages/UpdatePage"
+  ]
+}

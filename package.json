@@ -1,0 +1,19 @@
+{
+  "name": "starbase-harmony",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "星幕影院 · 鸿蒙版 — ArkTS 兼容纯 TypeScript 业务核 + Vitest 全量单测",
+  "scripts": {
+    "test": "vitest run",
+    "test:e2e": "vitest run -c core-tests/vitest.e2e.config.ts",
+    "audit": "node tools/audit-harmony.mjs",
+    "verify": "npm run test && npm run test:e2e && npm run audit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0",
+    "ws": "^8.18.0",
+    "@types/node": "^22.0.0"
+  }
+}
