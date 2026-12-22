@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   HARMONY_CNB_REPO_URL, HARMONY_CNB_RELEASES_PAGE, HARMONY_GITHUB_UPDATE_API, cnbAssetUrl, isTrustedAssetUrl, cnbFromGithub, mirrorUrls,
   compareVersion, shouldUpdate, pickAsset, decideUpdate, parseCnbReleasesPage, parseGithubRelease, cleanInline, notesList, checkUpdate, expectedSha256,
-} from '../core/update/update-policy'
+} from '../core/src/main/ets/update/update-policy'
 
 function AssetInfoOf(name: string, url: string, digest = ''): { name: string; url: string; size: number; digest: string } {
   return { name, url, size: 0, digest }

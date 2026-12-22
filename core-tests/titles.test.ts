@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest'
 import {
   tidyText, isNoiseToken, isWeakTitle, stripExt, parseEpisodeNumber, formatEpisodeLabel,
   titleFromFileName, pickRealTitle, splitCrumbs,
-} from '../core/titles/episode-titles'
-import { naturalCompare, naturalSort } from '../core/titles/natural-sort'
+} from '../core/src/main/ets/titles/episode-titles'
+import { naturalCompare, naturalSort } from '../core/src/main/ets/titles/natural-sort'
 
 describe('tidyText', () => {
   it('strips invisible chars, pipes and repeated spaces', () => {

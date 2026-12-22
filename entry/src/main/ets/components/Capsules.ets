@@ -4,7 +4,7 @@ import { ThemeStore, appTheme } from '../store/ThemeStore'
 @ComponentV2
 export struct PrimaryCapsule {
   @Param @Require label: string
-  @Param enabled: boolean = true
+  @Param actionEnabled: boolean = true
   @Event onTap: () => void
   @Local theme: ThemeStore = appTheme()
 
@@ -16,10 +16,10 @@ export struct PrimaryCapsule {
       .maxLines(1)
       .padding({ left: 22, right: 22, top: 12, bottom: 12 })
       .borderRadius(50)
-      .backgroundColor(this.enabled ? this.theme.tokens.accent : this.theme.tokens.accentSoft)
-      .opacity(this.enabled ? 1 : 0.5)
+      .backgroundColor(this.actionEnabled ? this.theme.tokens.accent : this.theme.tokens.accentSoft)
+      .opacity(this.actionEnabled ? 1 : 0.5)
       .onClick(() => {
-        if (this.enabled) {
+        if (this.actionEnabled) {
           this.onTap()
         }
       })

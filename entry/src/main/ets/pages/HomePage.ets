@@ -16,7 +16,7 @@ import { DiscoverStore, appDiscover, type DiscoverSection } from '../store/Disco
 import { appHistory, type HistoryRow } from '../store/HistoryStore'
 import { openMediaFromSync, resumeHistoryRow } from '../store/PlaybackActions'
 import { appSettings } from '../store/SettingsStore'
-import { appSync } from '../store/SyncStore'
+import { SyncStore, appSync } from '../store/SyncStore'
 import { UiState, appUi } from '../store/UiState'
 
 /** 豆瓣条目 → 海报卡数据（年份 · 地区作副信息，评分作角标） */
@@ -52,7 +52,7 @@ export struct HomePage {
   @Local sheetTitle: string = ''
   @Local sheetPoster: string = ''
   @Local notice: string = ''
-  @Local sync = appSync()
+  @Local sync: SyncStore = appSync()
   private started: boolean = false
 
   aboutToAppear(): void {

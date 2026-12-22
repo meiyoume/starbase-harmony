@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import {
   parseLiveList, parseLiveJson, isStaleLiveUrl, demoteStaleLines, liveSourceKindOf, liveFlipTarget, LIVE_MAX_LINES, type RawChannel,
-} from '../core/live/live-parser'
+} from '../core/src/main/ets/live/live-parser'
 import {
   liveStableId, liveHeadersOf, toLiveChannels, liveGroupsFrom, liveVisibleIn, liveAllChannels, liveTotalVisible, liveFavoriteCount,
   liveTabNames, liveStep, liveChannelById, CCTV_CHANNELS, cctvLiveUrl, cctvNameOf, cctvSlugOf, isCctvPageUrl, cctvSlugFromPageUrl,
   validateSourceUrl, isValidSourceUrl, type LiveCatalog, type LiveChannel,
-} from '../core/live/live-models'
+} from '../core/src/main/ets/live/live-models'
 
 const TXT = [
   '央视频道,#genre#',

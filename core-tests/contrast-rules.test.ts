@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { isAllowed, isAllowedOnSoft } from '../core/theme/contrast-rules'
-import { PureBlackColors, PureWhiteColors } from '../core/theme/tokens'
+import { isAllowed, isAllowedOnSoft } from '../core/src/main/ets/theme/contrast-rules'
+import { PureBlackColors, PureWhiteColors } from '../core/src/main/ets/theme/tokens'
 
 describe('text/surface usage rules', () => {
   it('primary and secondary text work on every opaque surface in both themes', () => {

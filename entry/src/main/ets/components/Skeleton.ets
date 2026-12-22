@@ -37,9 +37,9 @@ export struct PosterGridSkeleton {
       ForEach(this.ids(), (id: string) => {
         GridItem() {
           Column({ space: 8 }) {
-            SkeletonBlock({ height: this.coverHeight(), radius: 10 })
-            SkeletonBlock({ width: '80%', height: 12 })
-            SkeletonBlock({ width: '50%', height: 10 })
+            SkeletonBlock({ blockHeight: this.coverHeight(), radius: 10 })
+            SkeletonBlock({ blockWidth: '80%', blockHeight: 12 })
+            SkeletonBlock({ blockWidth: '50%', blockHeight: 10 })
           }
         }
       }, (id: string): string => id)

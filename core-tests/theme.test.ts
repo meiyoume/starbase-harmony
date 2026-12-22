@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { PureBlackColors, PureWhiteColors, resolveDark, tokensFor, Typography } from '../core/theme/tokens'
-import { ratioOf, flattenRgba, hexToRgb } from '../core/theme/contrast'
-import { layoutFor, posterSampleSize, POSTER_TEXT_BLOCK_HEIGHT, POSTER_ASPECT } from '../core/theme/layout'
+import { PureBlackColors, PureWhiteColors, resolveDark, tokensFor, Typography } from '../core/src/main/ets/theme/tokens'
+import { ratioOf, flattenRgba, hexToRgb } from '../core/src/main/ets/theme/contrast'
+import { layoutFor, posterSampleSize, POSTER_TEXT_BLOCK_HEIGHT, POSTER_ASPECT } from '../core/src/main/ets/theme/layout'
 
 describe('contrast math', () => {
   it('黑白极值与已知值', () => {

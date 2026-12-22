@@ -26,12 +26,13 @@ export class HarmonyHttpTransport implements QuarkTransport {
     }
     const resp = await this.client.request(req.url, options)
     const cookies: string[] = []
-    const headers = resp.header as Record<string, Object>
-    const setCookie = headers['set-cookie']
+    const respHeaders = resp.header as Record<string, Object>
+    const setCookie = respHeaders['set-cookie']
     if (typeof setCookie === 'string') {
       cookies.push(setCookie)
-    } else if (Array.isArray(setCookie)) {
-      for (const c of setCookie) {
+    } else if (setCookie !== undefined && setCookie !== null) {
+      const list = setCookie as string[]
+      for (const c of list) {
         if (typeof c === 'string') {
           cookies.push(c)
         }

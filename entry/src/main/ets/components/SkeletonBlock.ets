@@ -46,16 +46,16 @@ export function skeletonPulse(): SkeletonPulse {
  */
 @ComponentV2
 export struct SkeletonBlock {
-  @Param width: Length = '100%'
-  @Param height: Length = 16
+  @Param blockWidth: Length = '100%'
+  @Param blockHeight: Length = 16
   @Param radius: number = 6
   @Local theme: ThemeStore = appTheme()
   @Local pulse: SkeletonPulse = skeletonPulse()
 
   build() {
     Column()
-      .width(this.width)
-      .height(this.height)
+      .width(this.blockWidth)
+      .height(this.blockHeight)
       .borderRadius(this.radius)
       .backgroundColor(this.theme.tokens.skeletonBase)
       .opacity(this.pulse.dim ? 0.45 : 1)

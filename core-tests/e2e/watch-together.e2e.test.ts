@@ -6,9 +6,9 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { WatchTogetherClient, type SyncState, type SyncToastEvent, type RemoteSyncEvent } from '../../core/sync/sync-client'
-import { decodeSyncInvite, encodeSyncInvite } from '../../core/sync/sync-math'
-import { planBarrierRelease } from '../../core/sync/sync-barrier'
+import { WatchTogetherClient, type SyncState, type SyncToastEvent, type RemoteSyncEvent } from '../../core/src/main/ets/sync/sync-client'
+import { decodeSyncInvite, encodeSyncInvite } from '../../core/src/main/ets/sync/sync-math'
+import { planBarrierRelease } from '../../core/src/main/ets/sync/sync-barrier'
 import { nodeWsTransport, RawPeer } from './helpers'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))

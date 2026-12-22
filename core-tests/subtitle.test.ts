@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import {
   parseSubtitleText, SubtitleTrack, cuesAt, textAt, spanMs, cleanBody, detectFormat, SubtitleFormat,
-} from '../core/subtitle/subtitle-parser'
-import { decodeSubtitleBytes, isStrictUtf8 } from '../core/subtitle/encoding'
+} from '../core/src/main/ets/subtitle/subtitle-parser'
+import { decodeSubtitleBytes, isStrictUtf8 } from '../core/src/main/ets/subtitle/encoding'
 
 const SRT = [
   '1',

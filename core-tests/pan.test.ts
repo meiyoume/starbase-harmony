@@ -2,15 +2,15 @@ import { describe, it, expect } from 'vitest'
 import {
   quarkShareId, detectBadges, isNonVideoResource, extractPassword, cleanTitle, normalizeKeyword, simplifyKeyword,
   buildSearchUrl, buildPanSouGetUrl, buildPanSouPostBody, getUrlFor, sortByTime, makeResource, type PanResource, type PanSourceConfig,
-} from '../core/pan/pan-parser'
+} from '../core/src/main/ets/pan/pan-parser'
 import {
   parsePanSouJson, parseSsePlain, parseSseHashes, parseSaveUrl, parseYunso, millisToIso, parsePanHtml,
   resourceFromDecryptedHash, hashScore,
-} from '../core/pan/pan-protocols'
+} from '../core/src/main/ets/pan/pan-protocols'
 import {
   PanSearchEngine, rankAndDedupe, DEFAULT_PAN_SOURCES, type PanTransport,
   PAN_COOLDOWN_MS, PAN_SOURCE_TIMEOUT_MS,
-} from '../core/pan/pan-search-engine'
+} from '../core/src/main/ets/pan/pan-search-engine'
 
 /* ============================ 纯函数 ============================ */
 

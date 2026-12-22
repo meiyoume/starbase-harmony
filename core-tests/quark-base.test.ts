@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { parseQuarkShare, shareLinkOf, buildShareLink, shareIdOf, strictShareIdOf, passcodeOf, isBareShareId } from '../core/quark/share-parser'
+import { parseQuarkShare, shareLinkOf, buildShareLink, shareIdOf, strictShareIdOf, passcodeOf, isBareShareId } from '../core/src/main/ets/quark/share-parser'
 import {
   extOf, isVideo, isSubtitle, isArchive, isExplicitNonVideo, nonVideoLabel, nonVideoHint, tagsOf, formatSize,
-} from '../core/quark/filename-meta'
-import { classifyQuarkRisk, isSizeLimit } from '../core/quark/risk'
-import { describeErrorBody, humanizeError, redactText, maskSecrets, userFacingMessage, formatRemaining } from '../core/quark/error-body'
-import { QuarkAntiBanGuard, QuarkBlockedException, QuardTimeoutException, type GuardStore } from '../core/quark/anti-ban-guard'
+} from '../core/src/main/ets/quark/filename-meta'
+import { classifyQuarkRisk, isSizeLimit } from '../core/src/main/ets/quark/risk'
+import { describeErrorBody, humanizeError, redactText, maskSecrets, userFacingMessage, formatRemaining } from '../core/src/main/ets/quark/error-body'
+import { QuarkAntiBanGuard, QuarkBlockedException, QuardTimeoutException, type GuardStore } from '../core/src/main/ets/quark/anti-ban-guard'
 
 describe('quark share parser', () => {
   it('extracts id, passcode and title from a real share message', () => {

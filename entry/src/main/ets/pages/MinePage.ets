@@ -14,7 +14,7 @@ interface MineEntry {
   readonly subtitle: string
 }
 
-const ENTRIES: readonly MineEntry[] = [
+const ENTRIES: MineEntry[] = [
   { page: 'pages/HistoryPage', title: '观看记录', subtitle: '同一部剧合并续播，保留原始集名' },
   { page: 'pages/FavoritesPage', title: '我的收藏', subtitle: '影视资源与电视频道' },
   { page: 'pages/SyncManagePage', title: '一起看管理', subtitle: '绑定口令 / 在线成员 / 缓冲互等' },

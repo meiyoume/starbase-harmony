@@ -15,5 +15,5 @@
     "noEmit": true,
     "types": []
   },
-  "include": ["core/**/*.ts"]
+  "include": ["core/src/main/ets/**/*.ts"]
 }

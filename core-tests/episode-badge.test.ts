@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseEpisodeBadge, episodeGridLabel, matchesEpisodeQuery } from '../core/titles/episode-badge'
+import { parseEpisodeBadge, episodeGridLabel, matchesEpisodeQuery } from '../core/src/main/ets/titles/episode-badge'
 
 const badge = (name: string): string => parseEpisodeBadge(name).badge
 

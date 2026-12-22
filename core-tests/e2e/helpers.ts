@@ -2,7 +2,7 @@
  * 把 Node 的 ws 适配成同步客户端需要的传输层；不改动 core 任何代码。
  */
 import WebSocket from 'ws'
-import type { SyncSocketHandle, SyncSocketHandlers, SyncSocketTransport } from '../core/sync/sync-client'
+import type { SyncSocketHandle, SyncSocketHandlers, SyncSocketTransport } from '../core/src/main/ets/sync/sync-client'
 
 class WsHandle implements SyncSocketHandle {
   readonly sent: string[] = []

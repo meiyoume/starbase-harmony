@@ -73,11 +73,7 @@ export async function readClipboardText(): Promise<string> {
     if (data === null) {
       return ''
     }
-    const kv = data.getProperty(pasteboard.MIMETYPE_TEXT_PLAIN)
-    if (kv === undefined) {
-      return ''
-    }
-    const text = kv.toString()
+    const text = data.getPrimaryText()
     return typeof text === 'string' ? text : ''
   } catch (e) {
     hilog.warn(DOMAIN, TAG, 'readClipboard failed: %{public}s', (e as Error).message)

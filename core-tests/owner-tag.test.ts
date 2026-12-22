@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createHash } from 'node:crypto'
-import { sha256HexSync, utf8Bytes } from '../core/quark/sha256'
-import { computeOwnerAccountTag, quarkOwnerTag } from '../core/quark/play-flow'
+import { sha256HexSync, utf8Bytes } from '../core/src/main/ets/quark/sha256'
+import { computeOwnerAccountTag, quarkOwnerTag } from '../core/src/main/ets/quark/play-flow'
 
 const nodeSha = (s: string): string => createHash('sha256').update(s, 'utf8').digest('hex')
 

@@ -2,11 +2,11 @@ import { describe, it, expect } from 'vitest'
 import {
   DOUBAN_CATEGORIES, DOUBAN_PAGE_LIMIT, doubanUrlOf, doubanYearOf, doubanScoreBadge, doubanRefererFor, doubanFilterForHome,
   parseDouban, parseDoubanSubjects, parseDoubanChart, parseDoubanJson, serializeDoubanCache, parseDoubanCache,
-} from '../core/discover/douban-parser'
+} from '../core/src/main/ets/discover/douban-parser'
 import {
   DoubanDiscoverRepository, DoubanError, doubanHttpMessage, doubanDiskFileOf,
   DOUBAN_MEM_TTL_MS, DOUBAN_DISK_TTL_MS,
-} from '../core/discover/douban-repository'
+} from '../core/src/main/ets/discover/douban-repository'
 
 const SUBJECTS = JSON.stringify({
   subjects: [

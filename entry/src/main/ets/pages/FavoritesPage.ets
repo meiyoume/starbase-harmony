@@ -2,11 +2,12 @@ import { liveChannelById, pageMaxWidth, parseQuarkShare } from 'starbase-core'
 import { CinemaTopBar } from '../components/CinemaTopBar'
 import { EmptyView } from '../components/EmptyView'
 import { Navigator } from '../platform/Navigator'
-import { appFavorites, type FavoriteItem, type FavoriteKind } from '../store/FavoritesStore'
+import { FavoritesStore, appFavorites, type FavoriteItem, type FavoriteKind } from '../store/FavoritesStore'
 import { appHistory } from '../store/HistoryStore'
 import { appLive } from '../store/LiveStore'
 import { loadShareVideos, playLiveChannel, playShareEntry, resumeHistoryRow } from '../store/PlaybackActions'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
 /**
  * 我的收藏：影视 / 电视频道 黑白反色两段切换。
@@ -16,7 +17,7 @@ import { ThemeStore, appTheme } from '../store/ThemeStore'
 @ComponentV2
 export struct FavoritesPage {
   @Local theme: ThemeStore = appTheme()
-  @Local fav = appFavorites()
+  @Local fav: FavoritesStore = appFavorites()
   @Local kind: FavoriteKind = 'vod'
   @Local busyId: string = ''
   @Local notice: string = ''
@@ -152,6 +153,7 @@ export struct FavoritesPage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }

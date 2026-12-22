@@ -5,6 +5,7 @@ import { Navigator } from '../platform/Navigator'
 import { HistoryStore, appHistory, type HistoryRow } from '../store/HistoryStore'
 import { resumeHistoryRow } from '../store/PlaybackActions'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
 /**
  * 观看记录页：点击任意一条恢复上下文并续播（同一部剧合并为一行，保留原始文件名与集数）。
@@ -111,6 +112,7 @@ export struct HistoryPage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }

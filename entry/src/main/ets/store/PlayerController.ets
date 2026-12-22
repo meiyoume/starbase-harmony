@@ -140,6 +140,9 @@ export class PlayerController {
         }
         this.onLocalBuffering(buffering)
       })
+      if (this.surfaceId.length > 0) {
+        created.attachSurface(this.surfaceId)
+      }
       this.engine = created
       engine = created
     }
@@ -171,7 +174,8 @@ export class PlayerController {
 
   play(announce: boolean = true): void {
     this.hint = ''
-    this.buffer = onUserPlay(this.buffer)
+    const t = onUserPlay(this.buffer)
+    this.buffer = t.state
     const e = this.engine
     if (e !== null) {
       e.play()
@@ -183,7 +187,8 @@ export class PlayerController {
   }
 
   pause(): void {
-    this.buffer = onUserPause(this.buffer)
+    const t = onUserPause(this.buffer)
+    this.buffer = t.state
     const e = this.engine
     if (e !== null) {
       e.pause()

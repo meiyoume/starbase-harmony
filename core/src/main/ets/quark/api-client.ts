@@ -1114,10 +1114,10 @@ export class QuarkApiClient {
   /** 非阻断步骤：失败只记录状态，不抛出；熔断 / 鉴权异常仍向上抛 */
   private async tryStep<T>(
     what: string, fn: () => Promise<T>,
-  ): Promise<{ ok: true; value: T; error?: undefined } | { ok: false; value?: undefined; error: string; cancelled: boolean }> {
+  ): Promise<{ ok: true; value: T; error?: undefined; cancelled: boolean } | { ok: false; value?: undefined; error: string; cancelled: boolean }> {
     try {
       const v = await this.guard.run(fn)
-      return { ok: true, value: v }
+      return { ok: true, value: v, cancelled: false }
     } catch (e) {
       if (e instanceof QuarkBlockedException || e instanceof QuarkAuthException) {
         throw e

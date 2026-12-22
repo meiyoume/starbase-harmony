@@ -2,8 +2,13 @@
   "name": "starbase-core",
   "version": "1.0.0",
   "description": "星幕影院纯逻辑层（ArkTS 兼容的 TypeScript，零 Kit 依赖）",
-  "main": "index.ts",
-  "author": "",
-  "license": "",
-  "dependencies": {}
+  "main": "Index.ets",
+  "author": "starbase",
+  "license": "MIT",
+  "dependencies": {},
+  "metadata": {
+    "sourceRoots": [
+      "./src/main"
+    ]
+  }
 }

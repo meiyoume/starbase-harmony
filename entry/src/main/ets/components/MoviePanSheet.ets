@@ -8,14 +8,14 @@ import { ErrorView } from './ErrorView'
 import { LoadingView } from './LoadingView'
 import { writeClipboardText } from '../platform/SystemBridge'
 import type { EpisodeOption } from '../platform/PlayRoute'
-import { appFavorites, vodFavoriteId, type FavoriteItem } from '../store/FavoritesStore'
+import { FavoritesStore, appFavorites, vodFavoriteId, type FavoriteItem } from '../store/FavoritesStore'
 import { appHistory } from '../store/HistoryStore'
 import { appPan, type PanStore } from '../store/PanStore'
 import { episodesFromShare, loadShareVideos, playShareEntry, saveShareToDrive } from '../store/PlaybackActions'
 import { appQuarkAuth } from '../store/QuarkAuthStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
 
-const QUALITY_TABS: readonly string[] = ['全部', '4K', '1080P', '蓝光', '原盘', '720P']
+const QUALITY_TABS: string[] = ['全部', '4K', '1080P', '蓝光', '原盘', '720P']
 
 /**
  * 首页点海报后的选源弹层：自动流式搜盘 → 质量筛选 → 单集转存直播 / 多集选集。
@@ -28,7 +28,7 @@ export struct MoviePanSheet {
   @Event onClose: () => void
   @Local theme: ThemeStore = appTheme()
   @Local pan: PanStore = appPan()
-  @Local fav = appFavorites()
+  @Local fav: FavoritesStore = appFavorites()
   @Local quality: string = '全部'
   @Local message: string = ''
   @Local busyUrl: string = ''
@@ -271,7 +271,7 @@ export struct MoviePanSheet {
           .padding({ left: 16, right: 16 })
       }
       if (this.pan.loading && this.visibleItems().length === 0) {
-        LoadingView({ height: 160 })
+        LoadingView({ boxHeight: 160 })
       } else if (this.pan.error.length > 0) {
         ErrorView({ message: this.pan.error, onRetry: () => {
           this.retry()

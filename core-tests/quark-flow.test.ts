@@ -5,7 +5,7 @@ import {
   stripSeasonPrefix, normalizeEpisodeName, isSameEpisode, findExactTarget, findTargetWithFallback,
   computeOwnerAccountTag, bytesToHex, isSameQuarkAccount, historyKeyOf, videoIdOfHistoryKey,
   sharePwdIdOfHistoryKey, pickTempFilesToDelete,
-} from '../core/quark/play-flow'
+} from '../core/src/main/ets/quark/play-flow'
 
 const item = (fid: string, fileName: string, isDir = false): { fid: string; fileName: string; isDir: boolean } => ({ fid, fileName, isDir })
 

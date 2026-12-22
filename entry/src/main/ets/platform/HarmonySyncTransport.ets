@@ -4,8 +4,10 @@ import type { SyncSocketHandle, SyncSocketHandlers, SyncSocketTransport } from '
 
 class HarmonySocketHandle implements SyncSocketHandle {
   private closed: boolean = false
+  private readonly ws: webSocket.WebSocket
 
-  constructor(private readonly ws: webSocket.WebSocket) {
+  constructor(ws: webSocket.WebSocket) {
+    this.ws = ws
   }
 
   send(text: string): boolean {

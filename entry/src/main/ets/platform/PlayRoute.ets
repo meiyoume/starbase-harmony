@@ -168,6 +168,7 @@ export function payloadFromParams(params: Object): PlayPayload | null {
 
 /** 跳转播放页：统一走这里，路由参数固定为一个 payload JSON 字符串 */
 export async function pushPlayer(ui: UIContext, payload: PlayPayload): Promise<boolean> {
-  const params: Record<string, Object> = { payload: encodePlayPayload(payload) }
+  const params: Record<string, Object> = {}
+  params['payload'] = encodePlayPayload(payload)
   return Navigator.push(ui, 'pages/PlayerPage', params)
 }

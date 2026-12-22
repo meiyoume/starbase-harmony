@@ -318,7 +318,7 @@ export struct DrivePage {
           Row() {
             PrimaryCapsule({
               label: this.busy ? '登录中…' : '登录',
-              enabled: !this.busy,
+              actionEnabled: !this.busy,
               onTap: () => {
                 this.submitLogin()
               },
@@ -412,7 +412,8 @@ export struct DrivePage {
           .layoutWeight(1)
           .fontSize(12)
           .fontColor(this.theme.tokens.textPrimary)
-          .placeholderFont({ size: 11.5, color: this.theme.tokens.textSecondary })
+          .placeholderFont({ size: 11.5 })
+          .placeholderColor(this.theme.tokens.textSecondary)
           .backgroundColor(this.theme.tokens.surface)
           .border({ width: 0.5, color: this.theme.tokens.border })
           .borderRadius(9)
@@ -507,7 +508,8 @@ export struct DrivePage {
             .layoutWeight(1)
             .fontSize(12)
             .fontColor(this.theme.tokens.textPrimary)
-            .placeholderFont({ size: 11.5, color: this.theme.tokens.textSecondary })
+            .placeholderFont({ size: 11.5 })
+            .placeholderColor(this.theme.tokens.textSecondary)
             .backgroundColor(this.theme.tokens.surface)
             .border({ width: 0.5, color: this.theme.tokens.border })
             .borderRadius(9)

@@ -4,6 +4,7 @@ import { Navigator } from '../platform/Navigator'
 import { clearIntervalHandle, setIntervalHandle } from '../platform/PlatformTimer'
 import { QuarkAuthStore, appQuarkAuth } from '../store/QuarkAuthStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
 /**
  * 夸克账号与防封安全面板：展示 15 分钟风控冷却倒计时、二次确认手动解除、清内存缓存。
@@ -101,6 +102,7 @@ export struct QuarkSecurityPage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }

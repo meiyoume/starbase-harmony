@@ -35,21 +35,26 @@ export class PreferenceStore {
 
   async putString(key: string, value: string): Promise<void> {
     await this.store.put(key, value)
+    await this.store.flush()
   }
 
   async putNumber(key: string, value: number): Promise<void> {
     await this.store.put(key, value)
+    await this.store.flush()
   }
 
   async putBool(key: string, value: boolean): Promise<void> {
     await this.store.put(key, value)
+    await this.store.flush()
   }
 
   async remove(key: string): Promise<void> {
     await this.store.delete(key)
+    await this.store.flush()
   }
 
   async clearAll(): Promise<void> {
     await this.store.clear()
+    await this.store.flush()
   }
 }

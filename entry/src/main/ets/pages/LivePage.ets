@@ -4,7 +4,7 @@ import { CinemaTopBar } from '../components/CinemaTopBar'
 import { EmptyView } from '../components/EmptyView'
 import { ErrorView } from '../components/ErrorView'
 import { LoadingView } from '../components/LoadingView'
-import { appFavorites, liveFavoriteId, type FavoriteItem } from '../store/FavoritesStore'
+import { FavoritesStore, appFavorites, liveFavoriteId, type FavoriteItem } from '../store/FavoritesStore'
 import { LiveStore, appLive } from '../store/LiveStore'
 import { playLiveChannel } from '../store/PlaybackActions'
 import { appSettings } from '../store/SettingsStore'
@@ -21,7 +21,7 @@ export struct LivePage {
   @Local theme: ThemeStore = appTheme()
   @Local ui: UiState = appUi()
   @Local store: LiveStore = appLive()
-  @Local fav = appFavorites()
+  @Local fav: FavoritesStore = appFavorites()
   @Local group: string = '全部'
   @Local searchText: string = ''
   @Local selectedId: string = ''
@@ -55,13 +55,13 @@ export struct LivePage {
     }
   }
 
-  private filteredChannels(): LiveChannel[] {
-    const q = this.searchText.trim().toLowerCase()
+  private filteredChannels(group: string, searchText: string): LiveChannel[] {
+    const q = searchText.trim().toLowerCase()
     let base: LiveChannel[]
     if (q.length > 0) {
       base = this.store.visibleIn('全部')
     } else {
-      base = this.store.visibleIn(this.group)
+      base = this.store.visibleIn(group)
     }
     if (q.length === 0) {
       return base
@@ -228,7 +228,8 @@ export struct LivePage {
         .layoutWeight(1)
         .fontSize(12.5)
         .fontColor(this.theme.tokens.textPrimary)
-        .placeholderFont({ size: 12, color: this.theme.tokens.textSecondary })
+        .placeholderFont({ size: 12 })
+        .placeholderColor(this.theme.tokens.textSecondary)
         .backgroundColor(this.theme.tokens.surface)
         .border({ width: 0.5, color: this.theme.tokens.border })
         .borderRadius(10)
@@ -254,25 +255,22 @@ export struct LivePage {
   @Builder
   groupBar() {
     List({ space: 7 }) {
-      Repeat<string>(this.store.tabs())
-        .each((ri: RepeatItem<string>) => {
-          ListItem() {
-            Text(ri.item)
-              .fontSize(12.5)
-              .fontWeight(this.group === ri.item ? 600 : 400)
-              .fontColor(this.group === ri.item ? this.theme.tokens.onAccent : this.theme.tokens.textSecondary)
-              .padding({ left: 13, right: 13, top: 7, bottom: 7 })
-              .borderRadius(18)
-              .backgroundColor(this.group === ri.item ? this.theme.tokens.accent : this.theme.tokens.surface)
-              .border({ width: 0.5, color: this.theme.tokens.border })
-              .onClick(() => {
-                this.group = ri.item
-                this.expandedId = ''
-              })
-          }
-        })
-        .key((g: string): string => g)
-        .virtualScroll({ totalCount: this.store.tabs().length })
+      ForEach(this.store.tabs(), (g: string) => {
+        ListItem() {
+          Text(g)
+            .fontSize(12.5)
+            .fontWeight(this.group === g ? 600 : 400)
+            .fontColor(this.group === g ? this.theme.tokens.onAccent : this.theme.tokens.textSecondary)
+            .padding({ left: 13, right: 13, top: 7, bottom: 7 })
+            .borderRadius(18)
+            .backgroundColor(this.group === g ? this.theme.tokens.accent : this.theme.tokens.surface)
+            .border({ width: 0.5, color: this.theme.tokens.border })
+            .onClick(() => {
+              this.group = g
+              this.expandedId = ''
+            })
+        }
+      }, (g: string): string => g)
     }
     .listDirection(Axis.Horizontal)
     .scrollBar(BarState.Off)
@@ -389,21 +387,18 @@ export struct LivePage {
       }
       .width('100%')
       .padding({ left: 16, right: 16, top: 8 })
-    } else if (this.filteredChannels().length === 0) {
+    } else if (this.filteredChannels(this.group, this.searchText).length === 0) {
       EmptyView({
         message: this.searchText.length > 0 ? '没有匹配的频道' : '这个分组没有频道',
         hint: this.searchText.length > 0 ? '换个台名或分组关键词' : '换一个分组看看',
       })
     } else {
       List({ space: 6 }) {
-        Repeat<LiveChannel>(this.filteredChannels())
-          .each((ri: RepeatItem<LiveChannel>) => {
-            ListItem() {
-              this.channelItem(ri.item, tablet)
-            }
-          })
-          .key((ch: LiveChannel): string => ch.id)
-          .virtualScroll({ totalCount: this.filteredChannels().length })
+        ForEach(this.filteredChannels(this.group, this.searchText), (ch: LiveChannel) => {
+          ListItem() {
+            this.channelItem(ch, tablet)
+          }
+        }, (ch: LiveChannel): string => ch.id)
       }
       .scrollBar(BarState.Off)
       .layoutWeight(1)

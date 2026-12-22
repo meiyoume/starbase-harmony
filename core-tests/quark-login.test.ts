@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   QUARK_COOKIE_URLS, QUARK_DESKTOP_UA, mergeQuarkCookies, shouldBlockQuarkUrl, stripWebViewMark, cookieHasSession, mergeSetCookies,
-} from '../core/quark/login-cookies'
+} from '../core/src/main/ets/quark/login-cookies'
 
 describe('quark login cookies', () => {
   it('reads five domains in priority order with drive-pc first', () => {

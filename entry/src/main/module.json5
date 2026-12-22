@@ -37,14 +37,7 @@
           "fullscreen",
           "split",
           "floating"
-        ],
-        "window": {
-          "keepKeyboard": false,
-          "statusBarColor": "#00000000",
-          "navigationBarColor": "#00000000",
-          "isStatusBarLightIcon": false,
-          "isNavigationBarLightIcon": false
-        }
+        ]
       }
     ],
     "requestPermissions": [

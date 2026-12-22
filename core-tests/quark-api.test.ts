@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { QuarkAntiBanGuard } from '../core/quark/anti-ban-guard'
+import { QuarkAntiBanGuard } from '../core/src/main/ets/quark/anti-ban-guard'
 import {
   QuarkApiClient, QuarkAuthException, QuarkBlockedException, QuarkShareUnusableException, QuarkApiException,
   QuarkNetworkException, type QuarkRequest, type QuarkResponse, type QuarkTransport,
@@ -8,8 +8,8 @@ import {
   extractSavedFid, extractShareId, extractPwdId, mergeSetCookies, cookieHasSession, looksLikeValidListing,
   vipLabelOf, qualityLabel, trackWeight, isSizeLimitResponse,
   QUARK_OFFICIAL_DRIVE, QUARK_PC_CLIENT_UA,
-} from '../core/quark/api-client'
-import { parseQuarkTime } from '../core/quark/models'
+} from '../core/src/main/ets/quark/api-client'
+import { parseQuarkTime } from '../core/src/main/ets/quark/models'
 
 /* ============================ 内存假传输 ============================ */
 

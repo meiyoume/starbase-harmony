@@ -32,16 +32,16 @@ import {
 import { PlayerController, appPlayer } from '../store/PlayerController'
 import { appQuarkAuth } from '../store/QuarkAuthStore'
 import { appQuarkDrive } from '../store/QuarkDriveStore'
-import { appSettings } from '../store/SettingsStore'
-import { appSync } from '../store/SyncStore'
+import { SettingsStore, appSettings } from '../store/SettingsStore'
+import { SyncStore, appSync } from '../store/SyncStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
 import { UiState, appUi } from '../store/UiState'
 
 const DOMAIN = 0x000E
 const TAG = 'StarbasePlayerPage'
-const SPEEDS: readonly number[] = [0.5, 0.75, 1, 1.25, 1.5, 2]
-const INTRO_CHOICES: readonly number[] = [0, 15, 30, 60, 90]
-const OUTRO_CHOICES: readonly number[] = [0, 15, 30, 60, 90]
+const SPEEDS: number[] = [0.5, 0.75, 1, 1.25, 1.5, 2]
+const INTRO_CHOICES: number[] = [0, 15, 30, 60, 90]
+const OUTRO_CHOICES: number[] = [0, 15, 30, 60, 90]
 
 interface PlayerEpisodeView {
   readonly index: number
@@ -60,8 +60,8 @@ export struct PlayerPage {
   @Local theme: ThemeStore = appTheme()
   @Local ui: UiState = appUi()
   @Local player: PlayerController = appPlayer()
-  @Local settings = appSettings()
-  @Local sync = appSync()
+  @Local settings: SettingsStore = appSettings()
+  @Local sync: SyncStore = appSync()
   @Local title: string = ''
   @Local payloadLoaded: boolean = false
   @Local controlsVisible: boolean = true
@@ -74,7 +74,7 @@ export struct PlayerPage {
   @Local speedRate: number = 1
   @Local aspectMode: string = 'fit'
   @Local volume: number = 1
-  @Local brightness: number = 0.6
+  @Local brightnessValue: number = 0.6
   @Local qualityTracks: PlayTrack[] = []
   @Local qualityName: string = ''
   @Local qualityBusy: boolean = false
@@ -763,7 +763,7 @@ export struct PlayerPage {
         this.seekTargetMs = this.seekOriginMs
       } else {
         this.panMode = this.panLeft ? 'brightness' : 'volume'
-        this.panBaseValue = this.panLeft ? this.brightness : this.volume
+        this.panBaseValue = this.panLeft ? this.brightnessValue : this.volume
         this.panLastApplied = Math.round(this.panBaseValue * 100)
       }
     }
@@ -786,7 +786,7 @@ export struct PlayerPage {
     if (shouldApply(value * 100, this.panLastApplied)) {
       this.panLastApplied = toIntValue(value * 100)
       if (this.panMode === 'brightness') {
-        this.brightness = value
+        this.brightnessValue = value
         if (this.mainWindow !== null) {
           setWindowBrightness(this.mainWindow, value)
         }
@@ -1319,7 +1319,8 @@ export struct PlayerPage {
         .width('100%')
         .fontSize(12)
         .fontColor(this.theme.tokens.textPrimary)
-        .placeholderFont({ size: 11.5, color: this.theme.tokens.textSecondary })
+        .placeholderFont({ size: 11.5 })
+        .placeholderColor(this.theme.tokens.textSecondary)
         .backgroundColor(this.theme.tokens.surface)
         .border({ width: 0.5, color: this.theme.tokens.border })
         .borderRadius(9)
@@ -1847,7 +1848,8 @@ export struct PlayerPage {
         .width('100%')
         .fontSize(11.5)
         .fontColor(this.theme.tokens.textPrimary)
-        .placeholderFont({ size: 11, color: this.theme.tokens.textSecondary })
+        .placeholderFont({ size: 11 })
+        .placeholderColor(this.theme.tokens.textSecondary)
         .backgroundColor(this.theme.tokens.surfaceElevated)
         .border({ width: 0.5, color: this.theme.tokens.border })
         .borderRadius(9)

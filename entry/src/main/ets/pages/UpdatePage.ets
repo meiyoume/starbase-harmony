@@ -7,6 +7,7 @@ import { Navigator } from '../platform/Navigator'
 import { HarmonyHttpTransport } from '../platform/HarmonyHttpTransport'
 import { writeClipboardText } from '../platform/SystemBridge'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 const CURRENT_VERSION = '1.0.0'
@@ -193,6 +194,7 @@ export struct UpdatePage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }

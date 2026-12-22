@@ -5,10 +5,11 @@ import { Navigator } from '../platform/Navigator'
 import { appLive } from '../store/LiveStore'
 import { SettingsStore, appSettings } from '../store/SettingsStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
-const SPEED_CHOICES: readonly number[] = [0.75, 1, 1.25, 1.5, 2]
-const ASPECT_CHOICES: readonly string[] = ['fit', 'fill', 'stretch']
-const SKIP_CHOICES: readonly number[] = [0, 15, 30, 60, 90]
+const SPEED_CHOICES: number[] = [0.75, 1, 1.25, 1.5, 2]
+const ASPECT_CHOICES: string[] = ['fit', 'fill', 'stretch']
+const SKIP_CHOICES: number[] = [0, 15, 30, 60, 90]
 
 interface TrackChoice {
   readonly value: string
@@ -104,6 +105,7 @@ export struct PlaybackPrefsPage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }

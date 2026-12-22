@@ -268,7 +268,7 @@ function checkRawColor(file, text) {
 const KIT_LIST = [
   '@kit.ArkTS', '@kit.AbilityKit', '@kit.ArkUI', '@kit.ArkWeb', '@kit.ArkData', '@kit.NetworkKit',
   '@kit.MediaKit', '@kit.AssetStoreKit', '@kit.BasicServicesKit', '@kit.PerformanceAnalysisKit',
-  '@kit.CoreFileKit',
+  '@kit.CoreFileKit', '@kit.LocalizationKit',
 ]
 function checkImports(file, text) {
   const path = rel(file)

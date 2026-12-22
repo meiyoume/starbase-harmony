@@ -4,6 +4,7 @@ import { CinemaTopBar } from '../components/CinemaTopBar'
 import { Navigator } from '../platform/Navigator'
 import { QuarkWebLogin, QUARK_WEB_LOGIN_URL } from '../platform/QuarkWebLogin'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 import { QuarkAuthStore, appQuarkAuth } from '../store/QuarkAuthStore'
 
 /**
@@ -117,6 +118,7 @@ export struct QuarkLoginPage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
   }
 }

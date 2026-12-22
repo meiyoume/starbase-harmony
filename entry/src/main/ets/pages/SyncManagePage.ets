@@ -7,6 +7,7 @@ import { applySyncBufferGate } from '../store/PlayerController'
 import { SettingsStore, appSettings } from '../store/SettingsStore'
 import { SyncStore, appSync } from '../store/SyncStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
 /**
  * 一起看管理：绑定/生成邀请口令、在线成员、缓冲互等开关、重连/断开/解绑。
@@ -184,6 +185,7 @@ export struct SyncManagePage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }

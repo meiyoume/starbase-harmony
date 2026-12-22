@@ -26,12 +26,12 @@ export type PlayStep =
   | { readonly kind: 'unplayable'; readonly reason: string }
 
 /** 视频按文件名自然排序（第2集排在第10集前面） */
-export function sortedVideoNames(entries: readonly ShareItemLike[]): ShareItemLike[] {
+export function sortedVideoNames<T extends ShareItemLike>(entries: readonly T[]): T[] {
   return naturalSort(entries.filter((e) => !e.isDir && isVideo(e.fileName)), (e) => e.fileName)
 }
 
 /** 目录按名字自然排序 */
-export function sortedFolderNames(entries: readonly ShareItemLike[]): ShareItemLike[] {
+export function sortedFolderNames<T extends ShareItemLike>(entries: readonly T[]): T[] {
   return naturalSort(entries.filter((e) => e.isDir), (e) => e.fileName)
 }
 

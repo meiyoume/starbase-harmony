@@ -1,21 +1,21 @@
 import { describe, it, expect } from 'vitest'
-import { BackAction, onPlayerBack, shouldHoldFullscreen } from '../core/player/player-mode'
+import { BackAction, onPlayerBack, shouldHoldFullscreen } from '../core/src/main/ets/player/player-mode'
 import {
   applyVertical, shouldApply, toIntValue, progress, percent, isNegligibleDrag,
   isInsideSafeArea, gestureSpanVp, MIN_BRIGHTNESS,
-} from '../core/player/player-gesture'
+} from '../core/src/main/ets/player/player-gesture'
 import {
   resumePositionMs, shouldSkipIntro, introSkipWindowMs, shouldSkipOutro,
   formatClock, remainingLabel, resumeHint,
-} from '../core/player/resume-policy'
-import { fractionOf, timeAt, seekDelta, previewDelta, formatDelta, watchedPercent } from '../core/player/player-seek'
+} from '../core/src/main/ets/player/resume-policy'
+import { fractionOf, timeAt, seekDelta, previewDelta, formatDelta, watchedPercent } from '../core/src/main/ets/player/player-seek'
 import {
   currentTrackIndex, isCurrentTrack, transcodeRows, transcodeIndexFor, type TrackRef,
-} from '../core/player/track-selection'
+} from '../core/src/main/ets/player/track-selection'
 import {
   pickTrack, isOriginalAfterPick, normalizeTrackPref, wantsOriginal, pickTrackForSync,
   type PlayOptions, type PlayTrack,
-} from '../core/player/track-preference'
+} from '../core/src/main/ets/player/track-preference'
 
 describe('player back layering', () => {
   it('locks win over everything', () => {

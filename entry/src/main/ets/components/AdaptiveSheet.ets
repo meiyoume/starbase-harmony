@@ -18,17 +18,15 @@ export struct AdaptiveSheet {
   @Local ui: UiState = appUi()
 
   build() {
-    // 先直接读一次窗口宽度，让本组件依赖它：窗口跨过 600vp 时弹层形态随之切换
-    const tablet = this.ui.widthVp >= 600
     Column()
       .width(0)
       .height(0)
-      .bindSheet(this.show, this.sheetContent, this.options(tablet))
+      .bindSheet(this.show, this.sheetContent, this.options(this.ui.widthVp >= 600))
   }
 
   private options(tablet: boolean): SheetOptions {
     const opts: SheetOptions = {
-      title: this.title,
+      title: { title: this.title },
       showClose: true,
       dragBar: !tablet,
       maskColor: this.theme.tokens.scrimBottom,

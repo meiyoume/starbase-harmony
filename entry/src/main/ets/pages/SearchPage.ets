@@ -9,13 +9,14 @@ import { LoadingView } from '../components/LoadingView'
 import { Navigator } from '../platform/Navigator'
 import type { EpisodeOption } from '../platform/PlayRoute'
 import { writeClipboardText } from '../platform/SystemBridge'
-import { appFavorites, vodFavoriteId, type FavoriteItem } from '../store/FavoritesStore'
+import { FavoritesStore, appFavorites, vodFavoriteId, type FavoriteItem } from '../store/FavoritesStore'
 import { appHistory } from '../store/HistoryStore'
 import { PanStore, appPan } from '../store/PanStore'
 import { loadShareVideos, playShareEntry, saveShareToDrive } from '../store/PlaybackActions'
 import { appSettings } from '../store/SettingsStore'
 import { appSync } from '../store/SyncStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
 /**
  * 搜盘页：热词 + 搜索框 + 流式聚合结果。
@@ -27,7 +28,7 @@ import { ThemeStore, appTheme } from '../store/ThemeStore'
 export struct SearchPage {
   @Local theme: ThemeStore = appTheme()
   @Local store: PanStore = appPan()
-  @Local fav = appFavorites()
+  @Local fav: FavoritesStore = appFavorites()
   @Local keyword: string = ''
   @Local hint: string = ''
   @Local busyUrl: string = ''
@@ -296,7 +297,7 @@ export struct SearchPage {
             .padding({ left: 16, right: 16, bottom: 4 })
         }
         if (this.store.loading && this.store.items().length === 0) {
-          LoadingView({ height: 180 })
+          LoadingView({ boxHeight: 180 })
         } else if (this.store.error.length > 0) {
           Column() {
             ErrorView({ message: this.store.error, onRetry: () => {
@@ -309,7 +310,7 @@ export struct SearchPage {
           EmptyView({ message: '输入片名开始搜盘', hint: '也可直接粘贴夸克分享链接或一起看口令' })
         } else if (this.store.items().length === 0) {
           if (this.store.loading) {
-            LoadingView({ height: 140 })
+            LoadingView({ boxHeight: 140 })
           } else {
             EmptyView({ message: '没有找到相关资源', hint: '换个关键词，或点上面的热词试试' })
           }
@@ -321,6 +322,8 @@ export struct SearchPage {
     }
     .width('100%')
     .height('100%')
+    .backgroundColor(this.theme.tokens.bg)
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
   }
 
   @Builder
@@ -331,7 +334,8 @@ export struct SearchPage {
         .layoutWeight(1)
         .fontSize(13)
         .fontColor(this.theme.tokens.textPrimary)
-        .placeholderFont({ size: 12, color: this.theme.tokens.textSecondary })
+        .placeholderFont({ size: 12 })
+        .placeholderColor(this.theme.tokens.textSecondary)
         .backgroundColor(this.theme.tokens.surface)
         .border({ width: 0.5, color: this.theme.tokens.border })
         .borderRadius(10)

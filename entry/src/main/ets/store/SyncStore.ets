@@ -19,6 +19,19 @@ const KEY_CLIENT_ID = 'sync_client_id'
  * 房间口令 secret 也在其中明文保存：core 的 SyncBindingStore 是同步接口，而系统关键资产库只有异步接口，
  * 强行接入需要改动已经过真实中继联调验证的入房流程，这里保留明文，由沙箱隔离兜底。
  */
+interface SyncBindingData {
+  serverUrl: string
+  roomId: string
+  secret: string
+  nickname: string
+}
+
+interface SyncBindingInvite {
+  serverUrl: string
+  roomId: string
+  secret: string
+}
+
 class HarmonyBindingStore implements SyncBindingStore {
   private prefs: PreferenceStore
 
@@ -39,12 +52,12 @@ class HarmonyBindingStore implements SyncBindingStore {
     return id
   }
 
-  loadBinding(): { serverUrl: string; roomId: string; secret: string; nickname: string } | null {
+  loadBinding(): SyncBindingData | null {
     const room = this.prefs.getString(KEY_ROOM, '')
     if (room.length === 0) {
       return null
     }
-    const binding = {
+    const binding: SyncBindingData = {
       serverUrl: this.prefs.getString(KEY_SERVER, ''),
       roomId: room,
       secret: this.prefs.getString(KEY_SECRET, ''),
@@ -53,7 +66,7 @@ class HarmonyBindingStore implements SyncBindingStore {
     return binding
   }
 
-  saveBinding(invite: { serverUrl: string; roomId: string; secret: string }, nickname: string): void {
+  saveBinding(invite: SyncBindingInvite, nickname: string): void {
     this.prefs.putString(KEY_SERVER, invite.serverUrl)
     this.prefs.putString(KEY_ROOM, invite.roomId)
     this.prefs.putString(KEY_SECRET, invite.secret)

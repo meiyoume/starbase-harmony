@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   CCTV_DESKTOP_UA, CCTV_ERROR_HINT_MS, CCTV_FINALIZE, CCTV_ISOLATOR_VERSION, CCTV_MOBILE_UA,
   CCTV_MOBILE_UA_RETRY_MS, CCTV_SCRIPT, CCTV_STATUS, cctvHasVideoFromStatusJson, isAllowedCctvNavigation,
-} from '../core/live/cctv-isolator'
+} from '../core/src/main/ets/live/cctv-isolator'
 
 describe('cctv DOM isolator', () => {
   it('script carries shield, pin, observer and overlay dismissal strategies', () => {

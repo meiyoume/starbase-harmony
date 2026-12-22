@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { planBarrierRelease, decideCorrectionFast, BARRIER_RELEASE_SEEK_THRESHOLD_MS, FAST_HARD_SEEK_MS } from '../core/sync/sync-barrier'
+import { planBarrierRelease, decideCorrectionFast, BARRIER_RELEASE_SEEK_THRESHOLD_MS, FAST_HARD_SEEK_MS } from '../core/src/main/ets/sync/sync-barrier'
 
 describe('barrier release plan', () => {
   const base = {

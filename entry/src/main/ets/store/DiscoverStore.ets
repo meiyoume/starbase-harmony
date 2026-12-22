@@ -78,7 +78,7 @@ export class DiscoverStore {
           return out
         })
       },
-      readDisk: (key: string): Promise<string> => prefs.getString(key, ''),
+      readDisk: (key: string): Promise<string> => Promise.resolve(prefs.getString(key, '')),
       writeDisk: (key: string, text: string): Promise<void> => prefs.putString(key, text),
       removeDisk: (key: string): Promise<void> => prefs.remove(key),
     }

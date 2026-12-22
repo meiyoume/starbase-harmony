@@ -5,6 +5,7 @@
       {
         "name": "default",
         "compatibleSdkVersion": "5.0.0(12)",
+        "targetSdkVersion": "26.0.1",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
@@ -27,6 +28,18 @@
     {
       "name": "entry",
       "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "starbase_core",
+      "srcPath": "./core",
       "targets": [
         {
           "name": "default",

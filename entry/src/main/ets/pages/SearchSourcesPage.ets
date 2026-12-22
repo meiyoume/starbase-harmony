@@ -3,9 +3,10 @@ import { CinemaTopBar } from '../components/CinemaTopBar'
 import { Navigator } from '../platform/Navigator'
 import { PanStore, appPan } from '../store/PanStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
-const METHODS: readonly string[] = ['GET', 'POST']
-const PROTOCOLS: readonly string[] = ['json', 'sse', 'sse_hash', 'html', 'yunso']
+const METHODS: string[] = ['GET', 'POST']
+const PROTOCOLS: string[] = ['json', 'sse', 'sse_hash', 'html', 'yunso']
 
 /**
  * 原生搜索源管理：内置公开源开关/测速，自定义源增删，一键恢复默认。
@@ -110,6 +111,7 @@ export struct SearchSourcesPage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }
@@ -225,7 +227,8 @@ export struct SearchSourcesPage {
         .width('100%')
         .fontSize(12)
         .fontColor(this.theme.tokens.textPrimary)
-        .placeholderFont({ size: 11.5, color: this.theme.tokens.textSecondary })
+        .placeholderFont({ size: 11.5 })
+        .placeholderColor(this.theme.tokens.textSecondary)
         .backgroundColor(this.theme.tokens.surfaceElevated)
         .border({ width: 0.5, color: this.theme.tokens.border })
         .borderRadius(9)
@@ -238,7 +241,8 @@ export struct SearchSourcesPage {
         .width('100%')
         .fontSize(12)
         .fontColor(this.theme.tokens.textPrimary)
-        .placeholderFont({ size: 11.5, color: this.theme.tokens.textSecondary })
+        .placeholderFont({ size: 11.5 })
+        .placeholderColor(this.theme.tokens.textSecondary)
         .backgroundColor(this.theme.tokens.surfaceElevated)
         .border({ width: 0.5, color: this.theme.tokens.border })
         .borderRadius(9)

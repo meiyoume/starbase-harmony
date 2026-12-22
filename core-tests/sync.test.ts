@@ -1,20 +1,20 @@
 import { describe, it, expect } from 'vitest'
 import {
   encodeAction, encodeAnchor, encodeEnter, encodeLeave, encodePing, encodePresence, encodeSyncPull, parseSyncDownstream, redactSyncText,
-} from '../core/sync/sync-protocol'
+} from '../core/src/main/ets/sync/sync-protocol'
 import {
   isSameSyncMedia, normalizeSyncEpisodeName, normalizeLiveChannelKey, parseSyncBarrier, syncMediaFromJson, syncMediaToJson,
   type SyncMedia,
-} from '../core/sync/sync-models'
+} from '../core/src/main/ets/sync/sync-models'
 import {
   estimateClock, expectedPosMs, decideCorrection, seekLeadMs, ClockWindow, RemoteCommandGate,
   onPeerBuffering, bufferTick, onLocalBuffering, onUserPause, onUserPlay, INITIAL_MUTUAL_BUFFER_STATE, HINT_PEER_BUFFERING,
   generateSyncRoomId, encodeSyncInvite, decodeSyncInvite, isSyncInviteValid, base64UrlEncodeBytes, base64UrlDecodeBytes, utf8Encode, utf8Decode,
-} from '../core/sync/sync-math'
+} from '../core/src/main/ets/sync/sync-math'
 import {
   WatchTogetherClient, pickPrimaryPeer, initialSyncState, SYNC_BACKOFF_MS, SYNC_CLOSE_REPLACED,
   type SyncSocketHandle, type SyncSocketTransport, type SyncBindingStore, type SyncState, type SyncToastEvent, type RemoteSyncEvent,
-} from '../core/sync/sync-client'
+} from '../core/src/main/ets/sync/sync-client'
 
 const share = (url: string, ep: string, fid = '', extra: Partial<Extract<SyncMedia, { kind: 'quark_share' }>> = {}): SyncMedia => ({
   kind: 'quark_share', shareUrl: url, passcode: '', title: '片', episodeName: ep, sourceShareFid: fid, episodeIndex: 0,

@@ -4,8 +4,9 @@ import { Navigator } from '../platform/Navigator'
 import { CacheStore, appCache } from '../store/CacheStore'
 import { appQuarkDrive } from '../store/QuarkDriveStore'
 import { ThemeStore, appTheme } from '../store/ThemeStore'
+import { appUi } from '../store/UiState'
 
-const LIMIT_CHOICES: readonly number[] = [256, 512, 1024, 2048]
+const LIMIT_CHOICES: number[] = [256, 512, 1024, 2048]
 
 /**
  * 缓存控制台：海报缓存 / 临时转存文件 / 观看记录三类统计，上限与看完即焚开关，分类清理。
@@ -82,6 +83,7 @@ export struct CachePage {
     }
     .width('100%')
     .height('100%')
+    .padding({ top: appUi().statusBarHeightVp, bottom: appUi().navBarHeightVp })
     .backgroundColor(this.theme.tokens.bg)
     .alignItems(HorizontalAlign.Center)
   }

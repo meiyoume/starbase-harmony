@@ -31,6 +31,11 @@ export type PlayerEvent = 'prepared' | 'playing' | 'paused' | 'completed' | 'err
 
 export type PlayerEventListener = (event: PlayerEvent, detail: string) => void
 
+interface StateWaiter {
+  state: string
+  resolve: () => void
+}
+
 /**
  * AVPlayer 引擎：只负责把平台播放器包装成可注入的接口，播放策略与纠偏都在 PlayerController / core。
  * surfaceId 只绑定一次，竖屏与全屏切换不重建播放器。
@@ -44,6 +49,7 @@ export class AvPlayerEngine {
   private tick: PlayerTickState = INITIAL_PLAYER_TICK
   private readonly tickListeners: Array<(t: PlayerTickState) => void> = []
   private readonly listener: PlayerEventListener
+  private readonly stateWaiters: StateWaiter[] = []
 
   constructor(listener: PlayerEventListener) {
     this.listener = listener
@@ -85,13 +91,13 @@ export class AvPlayerEngine {
 
   /** XComponent 首次就绪时绑定；之后切全屏只换布局，不重新绑定 */
   attachSurface(surfaceId: string): void {
-    if (this.surfaceId === surfaceId) {
+    if (surfaceId.length === 0) {
       return
     }
     this.surfaceId = surfaceId
     const p = this.player
-    if (p !== null && this.surfaceId.length > 0) {
-      p.surfaceId = this.surfaceId
+    if (p !== null) {
+      p.surfaceId = surfaceId
     }
   }
 
@@ -105,16 +111,28 @@ export class AvPlayerEngine {
       await this.reset()
     }
     const p = this.player
-    if (this.surfaceId.length > 0) {
-      p.surfaceId = this.surfaceId
-    }
     if (Object.keys(headers).length > 0) {
       const src: media.MediaSource = media.createMediaSourceWithUrl(url, headers)
       await p.setMediaSource(src)
     } else {
       p.url = url
     }
+    await this.waitForState('initialized')
+    if (this.surfaceId.length > 0) {
+      p.surfaceId = this.surfaceId
+    }
     await p.prepare()
+    await this.waitForState('prepared')
+  }
+
+  private waitForState(target: string): Promise<void> {
+    const p = this.player
+    if (p === null || p.state === target) {
+      return Promise.resolve()
+    }
+    return new Promise<void>((resolve: () => void) => {
+      this.stateWaiters.push({ state: target, resolve: resolve })
+    })
   }
 
   play(): void {
@@ -144,9 +162,36 @@ export class AvPlayerEngine {
   /** 任意倍率播放（纠偏会用 0.96 / 1.04 这类非档位值，所以不能用档位枚举的 setSpeed） */
   setSpeed(rate: number): void {
     const p = this.player
-    if (p !== null && rate > 0) {
-      p.setPlaybackRate(rate)
+    if (p === null || rate <= 0) {
+      return
     }
+    try {
+      p.setPlaybackRate(rate)
+    } catch (e) {
+      p.setSpeed(this.nearestPlaybackSpeed(rate))
+    }
+  }
+
+  private nearestPlaybackSpeed(rate: number): media.PlaybackSpeed {
+    if (rate <= 0.625) {
+      return media.PlaybackSpeed.SPEED_FORWARD_0_50_X
+    }
+    if (rate <= 0.875) {
+      return media.PlaybackSpeed.SPEED_FORWARD_0_75_X
+    }
+    if (rate <= 1.125) {
+      return media.PlaybackSpeed.SPEED_FORWARD_1_00_X
+    }
+    if (rate <= 1.375) {
+      return media.PlaybackSpeed.SPEED_FORWARD_1_25_X
+    }
+    if (rate <= 1.625) {
+      return media.PlaybackSpeed.SPEED_FORWARD_1_50_X
+    }
+    if (rate <= 1.875) {
+      return media.PlaybackSpeed.SPEED_FORWARD_1_75_X
+    }
+    return media.PlaybackSpeed.SPEED_FORWARD_2_00_X
   }
 
   /** 音量 0..1（右半屏竖向手势调用） */
@@ -181,6 +226,7 @@ export class AvPlayerEngine {
     this.player = null
     this.surfaceId = ''
     this.url = ''
+    this.stateWaiters.length = 0
     this.tickListeners.length = 0
     this.tick = INITIAL_PLAYER_TICK
     if (p !== null) {
@@ -195,6 +241,13 @@ export class AvPlayerEngine {
   private bindEvents(p: media.AVPlayer): void {
     p.on('stateChange', (state: string, reason: media.StateChangeReason) => {
       hilog.info(DOMAIN, TAG, 'state %{public}s reason %{public}d', state, reason)
+      for (let i = this.stateWaiters.length - 1; i >= 0; i--) {
+        if (this.stateWaiters[i].state === state) {
+          const w = this.stateWaiters[i]
+          this.stateWaiters.splice(i, 1)
+          w.resolve()
+        }
+      }
       switch (state) {
         case 'prepared':
           this.listener('prepared', '')

@@ -1,4 +1,5 @@
 import { AbilityConstant, Configuration, ConfigurationConstant, EnvironmentCallback } from '@kit.AbilityKit'
+import { resourceManager } from '@kit.LocalizationKit'
 import { AppStorageV2, window } from '@kit.ArkUI'
 import { AA_NORMAL, ratioOf, resolveDark, tokensFor, type ThemeMode, type ThemeTokens } from 'starbase-core'
 import { setSystemBarLight } from '../platform/SystemBridge'
@@ -20,7 +21,7 @@ export class ThemeStore {
   /** 应用启动时调用一次：读取系统当前深浅色并注册监听 */
   init(context: Context, mainWindow: window.Window | null): void {
     this.mainWindow = mainWindow
-    const dark = context.config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK
+    const dark = context.resourceManager.getConfigurationSync().colorMode === resourceManager.ColorMode.DARK
     this.systemDark = dark
     this.apply(resolveDark(this.mode, dark))
     const callback: EnvironmentCallback = {

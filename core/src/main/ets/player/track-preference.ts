@@ -18,7 +18,12 @@ export interface PlayOptions {
 }
 
 /** 设置页两档（顺序即显示顺序） */
-export const TRACK_CHOICES: ReadonlyArray<{ readonly value: string; readonly label: string }> = [
+export interface TrackChoiceOption {
+  readonly value: string
+  readonly label: string
+}
+
+export const TRACK_CHOICES: TrackChoiceOption[] = [
   { value: TRACK_TRANSCODE, label: '官方转码优先（推荐 · 低风控）' },
   { value: TRACK_ORIGINAL, label: '原画直链优先' },
 ]
